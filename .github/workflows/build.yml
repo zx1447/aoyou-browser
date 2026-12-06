@@ -1,0 +1,24 @@
+name: build-browser-package
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [linux64, linux-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: 打包中文浏览器
+        run: sh scripts/build.sh ${{ matrix.platform }}
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="browser-${VERSION}-$(date +%Y%m%d)"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "遨游中文浏览器 $VERSION" --notes "官方 Chromium Headless Shell $VERSION + 中文字体 + 中文外壳配置"
+          gh release upload "$TAG" dist/* --clobber

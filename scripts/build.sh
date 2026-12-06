@@ -34,7 +34,7 @@ PKGS="libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 libxcomposite1 libxdamage1
 libnss3 libnspr4 libcups2 libdrm2 libxkbcommon0 libxfixes3 libxrandr2 libgbm1
 libasound2 libpango-1.0-0 libcairo2 libglib2.0-0 libdbus-1-3 libexpat1 libxcb1
 libx11-6 libxext6 libxi6 libxtst6 libxshmfence1 libwayland-client0 libudev1
-libicu70 libpng16-16 libssl3 libelf1"
+libicu70 libpng16-16 libssl3 libelf1 libwayland-server0 libwayland-egl1 libwayland-cursor0"
 # 递归依赖，只取 lib* 包，排除系统核心库
 # shellcheck disable=SC2086
 ALL_PKGS=$(apt-cache $APT_OPTS depends --recurse --no-recommends --no-suggests \

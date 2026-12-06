@@ -8,5 +8,5 @@ if [ -d "$DIR/libs" ]; then
   LD_LIBRARY_PATH="$DIR/libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
   export LD_LIBRARY_PATH
 fi
-exec "$EXE" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
+exec "$EXE" --headless --no-sandbox --disable-setuid-sandbox --disable-gpu --disable-dev-shm-usage \
   --lang=zh-CN --accept-lang=zh-CN,zh "$@"

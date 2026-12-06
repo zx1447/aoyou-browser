@@ -17,7 +17,7 @@ jobs:
         run: sh scripts/build.sh ${{ matrix.platform }}
       - name: 发布 Release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           TAG="browser-${VERSION}-$(date +%Y%m%d)"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "遨游中文浏览器 $VERSION" --notes "官方 Chromium Headless Shell $VERSION + 中文字体 + 中文外壳配置"
